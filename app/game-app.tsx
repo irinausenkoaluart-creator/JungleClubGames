@@ -34,6 +34,11 @@ const EMPTY_PROGRESS: Progress = {
 };
 
 const JUNGLE_CLUB_VK_URL = "https://vk.ru/id8373911";
+const PUBLIC_BASE = import.meta.env.BASE_URL;
+
+function assetPath(path: string) {
+  return `${PUBLIC_BASE}${path.replace(/^\/+/, "")}`;
+}
 
 const EMPTY_MAP: MapPieces = {
   hunt: false,
@@ -58,7 +63,7 @@ const GAME_META: {
     name: "JUNGLE SOUND HUNT",
     description: "Listen. Spot. Catch!",
     className: "hunt-card",
-    cover: "/assets/images/game-cards/sound-hunt-new.png",
+    cover: assetPath("assets/images/game-cards/sound-hunt-new.png"),
     coverAlt: "Jungle Sound Hunt with Miss Irish and Straw Berry",
   },
   {
@@ -68,7 +73,7 @@ const GAME_META: {
     name: "MAGIC E ADVENTURE",
     description: "Add the magic E!",
     className: "magic-card",
-    cover: "/assets/images/game-cards/magic-e-new.png",
+    cover: assetPath("assets/images/game-cards/magic-e-new.png"),
     coverAlt: "Magic E Adventure with Miss Irish and Straw Berry",
   },
   {
@@ -78,7 +83,7 @@ const GAME_META: {
     name: "PHONICS TEMPLE",
     description: "Choose the right sound!",
     className: "temple-card",
-    cover: "/assets/images/game-cards/phonics-temple-new.png",
+    cover: assetPath("assets/images/game-cards/phonics-temple-new.png"),
     coverAlt: "Phonics Temple sound-door adventure",
   },
 ];
@@ -196,7 +201,7 @@ const PHONEME_SPEECH_CUES: Record<string, string> = {
   "/juː/": "You. You. Cube.",
 };
 
-const AUDIO_ROOT = "/publicgame-assets/audio";
+const AUDIO_ROOT = assetPath("publicgame-assets/audio");
 const MENU_MUSIC_FILE = `${AUDIO_ROOT}/music/menu.mp3`;
 const MENU_MUSIC_VOLUME = 0.03;
 const MENU_MUSIC_DUCK_VOLUME = 0.006;
@@ -910,7 +915,7 @@ function MapPieceDisplay({
           {pieces[game.id] ? (
             <img
               className="map-piece-art"
-              src="/publicgame-assets/map/adventure-map-final.png"
+              src={assetPath("publicgame-assets/map/adventure-map-final.png")}
               alt=""
               aria-hidden="true"
             />
@@ -1031,7 +1036,7 @@ function ToucanPlaceholder({
         <p className="eyebrow">THE END OF THE HIDDEN TRAIL</p>
         <div className="toucan-logo-window">
           <img
-            src="/assets/images/logo.jpg"
+            src={assetPath("assets/images/logo.jpg")}
             alt="Jungle Club Toucan and sloth logo"
           />
         </div>
@@ -1093,7 +1098,9 @@ function CertificateScreen({
         const image = new Image();
         image.onload = () => resolve(image);
         image.onerror = () => reject(new Error("Certificate template could not be loaded."));
-        image.src = "/publicgame-assets/certificate/reading-certificate-template.png";
+        image.src = assetPath(
+          "publicgame-assets/certificate/reading-certificate-template.png",
+        );
       });
       const canvas = document.createElement("canvas");
       canvas.width = template.naturalWidth;
@@ -1299,7 +1306,7 @@ function HomeScreen({
         >
           <img
             className="brand-logo"
-            src="/assets/images/logo.jpg"
+            src={assetPath("assets/images/logo.jpg")}
             alt="Jungle Club logo with sloth and toucan"
           />
         </a>
@@ -1379,7 +1386,7 @@ function HomeScreen({
       </section>
 
       <footer>
-        <img src="/assets/images/logo.jpg" alt="" />
+        <img src={assetPath("assets/images/logo.jpg")} alt="" />
         <p>Keep exploring. Every sound is a new adventure!</p>
         <button className="reset-button" onClick={onReset}>
           Reset progress
@@ -1491,7 +1498,9 @@ function ForestSpiritGameOver({
           {Array.from({ length: 12 }, (_, index) => <i key={index}>✦</i>)}
         </div>
         <img
-          src="/publicgame-assets/characters/forest-spirit-game-over.png"
+          src={assetPath(
+            "publicgame-assets/characters/forest-spirit-game-over.png",
+          )}
           alt="The magical Forest Spirit guarding the jungle path"
           draggable="false"
         />
@@ -1737,7 +1746,7 @@ function SoundHunt({
         <div className="guide-bubble">
           <img
             className="guide-avatar"
-            src="/assets/images/characters/miss-irish.png"
+            src={assetPath("assets/images/characters/miss-irish.png")}
             alt=""
             aria-hidden="true"
             draggable="false"
@@ -1750,7 +1759,7 @@ function SoundHunt({
         <div className={`berry-reaction-card ${berryReaction}`}>
           <img
             className="berry-reaction-face"
-            src="/assets/images/characters/straw-berry.png"
+            src={assetPath("assets/images/characters/straw-berry.png")}
             alt=""
             aria-hidden="true"
             draggable="false"
@@ -2370,7 +2379,7 @@ const TEMPLE_ROOMS: TempleRoom[] = [
   {
     word: "cat",
     rule: "Short A /æ/",
-    background: "/publicgame-assets/temple-rooms/temple-room-01-short-a-cat.png",
+    background: assetPath("publicgame-assets/temple-rooms/temple-room-01-short-a-cat.png"),
     options: [
       { sound: "/æ/", label: "SHORT A" },
       { sound: "/eɪ/", label: "LONG A" },
@@ -2380,7 +2389,7 @@ const TEMPLE_ROOMS: TempleRoom[] = [
   {
     word: "cake",
     rule: "Long A /eɪ/",
-    background: "/publicgame-assets/temple-rooms/temple-room-02-long-a-cake.png",
+    background: assetPath("publicgame-assets/temple-rooms/temple-room-02-long-a-cake.png"),
     options: [
       { sound: "/æ/", label: "SHORT A" },
       { sound: "/eɪ/", label: "LONG A" },
@@ -2390,7 +2399,7 @@ const TEMPLE_ROOMS: TempleRoom[] = [
   {
     word: "pen",
     rule: "Short E /e/",
-    background: "/publicgame-assets/temple-rooms/temple-room-03-short-e-pen.png",
+    background: assetPath("publicgame-assets/temple-rooms/temple-room-03-short-e-pen.png"),
     options: [
       { sound: "/iː/", label: "LONG E" },
       { sound: "/e/", label: "SHORT E" },
@@ -2400,7 +2409,7 @@ const TEMPLE_ROOMS: TempleRoom[] = [
   {
     word: "he",
     rule: "Long E /iː/",
-    background: "/publicgame-assets/temple-rooms/temple-room-04-long-e-he.png",
+    background: assetPath("publicgame-assets/temple-rooms/temple-room-04-long-e-he.png"),
     options: [
       { sound: "/iː/", label: "LONG E" },
       { sound: "/e/", label: "SHORT E" },
@@ -2410,7 +2419,7 @@ const TEMPLE_ROOMS: TempleRoom[] = [
   {
     word: "pig",
     rule: "Short I /ɪ/",
-    background: "/publicgame-assets/temple-rooms/temple-room-05-short-i-pig.png",
+    background: assetPath("publicgame-assets/temple-rooms/temple-room-05-short-i-pig.png"),
     options: [
       { sound: "/ɪ/", label: "SHORT I" },
       { sound: "/aɪ/", label: "LONG I" },
@@ -2420,7 +2429,7 @@ const TEMPLE_ROOMS: TempleRoom[] = [
   {
     word: "kite",
     rule: "Long I /aɪ/",
-    background: "/publicgame-assets/temple-rooms/temple-room-06-long-i-kite.png",
+    background: assetPath("publicgame-assets/temple-rooms/temple-room-06-long-i-kite.png"),
     options: [
       { sound: "/aɪ/", label: "LONG I" },
       { sound: "/ɪ/", label: "SHORT I" },
@@ -2430,7 +2439,7 @@ const TEMPLE_ROOMS: TempleRoom[] = [
   {
     word: "dog",
     rule: "Short O",
-    background: "/publicgame-assets/temple-rooms/temple-room-07-short-o-dog.png",
+    background: assetPath("publicgame-assets/temple-rooms/temple-room-07-short-o-dog.png"),
     options: [
       { sound: "/əʊ/", label: "LONG O" },
       { sound: "/ɒ/", label: "SHORT O" },
@@ -2440,7 +2449,7 @@ const TEMPLE_ROOMS: TempleRoom[] = [
   {
     word: "home",
     rule: "Long O /əʊ/",
-    background: "/publicgame-assets/temple-rooms/temple-room-08-long-o-home.png",
+    background: assetPath("publicgame-assets/temple-rooms/temple-room-08-long-o-home.png"),
     options: [
       { sound: "/ɒ/", label: "SHORT O" },
       { sound: "/əʊ/", label: "LONG O" },
@@ -2450,7 +2459,7 @@ const TEMPLE_ROOMS: TempleRoom[] = [
   {
     word: "sun",
     rule: "Short U /ʌ/",
-    background: "/publicgame-assets/temple-rooms/temple-room-09-short-u-sun.png",
+    background: assetPath("publicgame-assets/temple-rooms/temple-room-09-short-u-sun.png"),
     options: [
       { sound: "/ʌ/", label: "SHORT U" },
       { sound: "/juː/", label: "LONG U" },
@@ -2460,7 +2469,7 @@ const TEMPLE_ROOMS: TempleRoom[] = [
   {
     word: "cube",
     rule: "Long U /juː/",
-    background: "/publicgame-assets/temple-rooms/temple-room-10-long-u-cube.png",
+    background: assetPath("publicgame-assets/temple-rooms/temple-room-10-long-u-cube.png"),
     options: [
       { sound: "/ʌ/", label: "SHORT U" },
       { sound: "/juː/", label: "LONG U" },
@@ -2470,7 +2479,7 @@ const TEMPLE_ROOMS: TempleRoom[] = [
   {
     word: "my",
     rule: "Y → /aɪ/",
-    background: "/publicgame-assets/temple-rooms/temple-room-11-y-my.png",
+    background: assetPath("publicgame-assets/temple-rooms/temple-room-11-y-my.png"),
     options: [
       { sound: "/i/", label: "Y AS IN HAPPY" },
       { sound: "/aɪ/", label: "Y AS IN MY" },
@@ -2480,7 +2489,7 @@ const TEMPLE_ROOMS: TempleRoom[] = [
   {
     word: "happy",
     rule: "Y → /i/",
-    background: "/publicgame-assets/temple-rooms/temple-room-12-y-happy.png",
+    background: assetPath("publicgame-assets/temple-rooms/temple-room-12-y-happy.png"),
     options: [
       { sound: "/aɪ/", label: "Y AS IN MY" },
       { sound: "/i/", label: "Y AS IN HAPPY" },

@@ -1,5 +1,6 @@
 import vinext from "vinext";
 import { defineConfig, type Plugin } from "vite";
+import react from "@vitejs/plugin-react";
 import hostingConfig from "./.openai/hosting.json";
 import { sites } from "./build/sites-vite-plugin";
 
@@ -64,7 +65,18 @@ const localBindingConfig = {
     : [],
 };
 
-export default defineConfig(async () => {
+export default defineConfig(async ({ mode }) => {
+  if (mode === "github-pages") {
+    return {
+      base: "/JungleClubGames/",
+      plugins: [react()],
+      build: {
+        outDir: "dist-pages",
+        emptyOutDir: true,
+      },
+    };
+  }
+
   // Keep Wrangler and Miniflare state project-local. These are non-secret tool
   // settings; application environment belongs in ignored `.env*` files.
   process.env.WRANGLER_WRITE_LOGS ??= "false";
